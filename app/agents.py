@@ -45,6 +45,7 @@ search_agent = create_agent(
         "twice. Answer in under 150 words and list the source URLs you used. "
         "Use only facts found in the search results, include their dates when "
         "available, and say so if something is missing."
+        " Cite sources as plain URLs, without 【】 markers."
     ),
     name="search_agent",
 )

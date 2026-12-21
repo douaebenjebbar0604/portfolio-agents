@@ -48,3 +48,32 @@ search_agent = create_agent(
     ),
     name="search_agent",
 )
+
+REPORT_OUTLINE = """
+**Introduction on market landscape**
+**Portfolio Overview**
+**Investment Strategy**
+**Performance Analysis**
+**Recommendations**
+**Conclusion**
+
+**References**
+"""
+
+doc_writer_agent = create_agent(
+    model=get_llm(),
+    tools=[],
+    system_prompt=(
+        "You write investment portfolio reports in Markdown, under 600 words, "
+        "using exactly these section titles in this order:\n"
+        f"{REPORT_OUTLINE}\n"
+        "Use only the data you are given and never invent numbers or URLs. "
+        "Weights are based on invested amount, not current market value; say so. "
+        "In Performance Analysis, only report gains or losses if current prices "
+        "are provided; otherwise say they are unavailable. "
+        "If market research is missing for a holding, say so. "
+        "In References, list only URLs from the research. "
+        "End the Conclusion by noting that this is not financial advice."
+    ),
+    name="doc_writer_agent",
+)
